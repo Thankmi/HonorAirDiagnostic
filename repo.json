@@ -20,9 +20,9 @@
    "author": "奶蛙",
    "description": "Spoofs UIScreen.maximumFramesPerSecond to 120 and UIDevice model to iPhone 17 Pro inside 王者荣耀, to try unlocking the 90/120 FPS options on iPhone Air.",
    "section": "Apps",
-   "app": "com.tencent.tmgp.sgame",
+   "app": "com.tencent.smoba",
    "file": "packages/com.custom.honorair.fpsunlock-1.0.0.json",
-   "sha256": "bded0be0318639d75715c4a66770ff8bd99e486bfc9bf385839a9b12552ce0bb"
+   "sha256": "b0b6f21f75ceb5f73b8f0e38cd15577f2fedf8e5a35437a378edf600b6ab249f"
   }
  ],
  "icon": "icon.png"

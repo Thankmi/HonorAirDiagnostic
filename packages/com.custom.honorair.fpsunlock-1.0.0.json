@@ -5,7 +5,7 @@
  "author": "奶蛙",
  "description": "Spoofs UIScreen.maximumFramesPerSecond to 120 and UIDevice model to iPhone 17 Pro inside 王者荣耀, to try unlocking the 90/120 FPS options on iPhone Air.",
  "section": "Apps",
- "app": "com.tencent.tmgp.sgame",
+ "app": "com.tencent.smoba",
  "prefs": [],
  "script": "// Honor Air FPS Unlock - spoof display capability for 王者荣耀\nlog(\"========== Honor Air FPS Unlock: START ==========\");\nlog(\"device.model (uname machine):\", device.model);\n\n// 1) Tell the game the screen can do 120Hz\ntry {\n  hook(\"UIScreen\", \"maximumFramesPerSecond\", (self, orig) => {\n    log(\"maximumFramesPerSecond asked, answering 120\");\n    return 120;\n  });\n  log(\"hooked UIScreen.maximumFramesPerSecond\");\n} catch (e) { log(\"hook maximumFramesPerSecond failed:\", String(e)); }\n\n// 2) Spoof UIDevice model strings to a ProMotion iPhone\ntry {\n  hook(\"UIDevice\", \"model\", (self, orig) => \"iPhone\");\n  hook(\"UIDevice\", \"localizedModel\", (self, orig) => \"iPhone 17 Pro\");\n  log(\"hooked UIDevice model/localizedModel\");\n} catch (e) { log(\"hook UIDevice failed:\", String(e)); }\n\nlog(\"========== Honor Air FPS Unlock: END ==========\");\n"
 }
