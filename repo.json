@@ -1,0 +1,18 @@
+{
+ "name": "Honor Air Diagnostic",
+ "description": "Read-only device and display diagnostics for 王者荣耀 on iPhone Air.",
+ "packages": [
+  {
+   "id": "com.custom.honorair.diagnostic",
+   "name": "Honor Air Diagnostic",
+   "version": "1.0.0",
+   "author": "Local diagnostic",
+   "description": "Read-only diagnostics: device identifier, iOS version, screen geometry and maximum refresh-rate capability. Does not alter game settings or device identity.",
+   "section": "Diagnostics",
+   "app": "com.tencent.tmgp.sgame",
+   "file": "packages/com.custom.honorair.diagnostic-1.0.0.json",
+   "sha256": "8c7df73dcd500d3c61d82f8ab039a3b8413cf5d1d238cdd81600cc8c8e227bb3"
+  }
+ ],
+ "icon": "icon.png"
+}

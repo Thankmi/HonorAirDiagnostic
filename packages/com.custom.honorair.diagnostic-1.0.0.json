@@ -1,0 +1,11 @@
+{
+ "id": "com.custom.honorair.diagnostic",
+ "name": "Honor Air Diagnostic",
+ "version": "1.0.0",
+ "author": "Local diagnostic",
+ "description": "Read-only diagnostics: device identifier, iOS version, screen geometry and maximum refresh-rate capability. Does not alter game settings or device identity.",
+ "section": "Diagnostics",
+ "app": "com.tencent.tmgp.sgame",
+ "prefs": [],
+ "script": "// Read-only diagnostics for 王者荣耀. No device identity or game setting is modified.\nlog(\"========== Honor Air Diagnostic: START ==========\");\n\n// jinsb's documented device object is populated in Script.m from uname(),\n// UIDevice.systemVersion and UIScreen geometry.\nlog(\"device.model (uname machine):\", device.model);\nlog(\"device.system:\", device.system);\nlog(\"device.width:\", device.width);\nlog(\"device.height:\", device.height);\nlog(\"device.scale:\", device.scale);\nlog(\"device.duo:\", device.duo);\n\n// Optional UIKit capability check. This reports the screen's maximum\n// refresh-rate capability, not the game's live FPS or permission to use 120 FPS.\ntry {\n  const screen = cls(\"UIScreen\").mainScreen();\n  log(\"UIScreen.maximumFramesPerSecond:\", screen.maximumFramesPerSecond());\n} catch (e) {\n  log(\"UIScreen.maximumFramesPerSecond unavailable:\", String(e));\n}\n\nlog(\"========== Honor Air Diagnostic: END ==========\");\n"
+}
