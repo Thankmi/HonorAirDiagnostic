@@ -1,0 +1,11 @@
+{
+ "id": "com.custom.honorair.fpsunlock",
+ "name": "Honor Air FPS Unlock",
+ "version": "1.0.2",
+ "author": "奶蛙",
+ "description": "Spoofs UIScreen.maximumFramesPerSecond to 120 and UIDevice model to iPhone 17 Pro inside 王者荣耀, to try unlocking the 90/120 FPS options on iPhone Air.",
+ "section": "Apps",
+ "app": "com.tencent.smoba",
+ "prefs": [],
+ "script": "// Honor Air FPS Unlock v2\nlog(\"========== FPS Unlock v2 START ==========\");\nlog(\"device.model:\", device.model);\nconst tries=[\n [\"UIScreen\",\"maximumFramesPerSecond\",()=>120],\n [\"UIDevice\",\"model\",()=>\"iPhone\"],\n [\"UIDevice\",\"localizedModel\",()=>\"iPhone 17 Pro\"],\n [\"UIDevice\",\"name\",()=>\"iPhone 17 Pro\"],\n];\nfor (const [c,sel,val] of tries){\n  try{ hook(c,sel,(self,orig)=>{ log(c+\".\"+sel+\" asked\"); return val(); }); log(\"hooked\",c,sel); }\n  catch(e){ log(\"hook fail\",c,sel,String(e)); }\n}\ntry{\n  const s=cls(\"UIScreen\").mainScreen();\n  log(\"screen maximumFramesPerSecond now:\", s.maximumFramesPerSecond());\n}catch(e){ log(\"screen check fail\",String(e)); }\nlog(\"========== FPS Unlock v2 END ==========\");\n"
+}
