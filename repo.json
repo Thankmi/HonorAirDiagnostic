@@ -27,13 +27,13 @@
   {
    "id": "com.custom.honorair.producttype",
    "name": "Honor Air ProductType Experiment",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "author": "Local experiment",
    "description": "Experimental: replaces matching machine-identifier results from UIDevice _deviceInfoForKey:. Does not intercept uname or sysctl.",
    "section": "Apps",
    "app": "com.tencent.smoba",
-   "file": "packages/com.custom.honorair.producttype-1.0.1.json",
-   "sha256": "584d2700efbdb31ba9601cb44d153737bc857dafe4d4d19fee1d173a37969a70"
+   "file": "packages/com.custom.honorair.producttype-1.0.2.json",
+   "sha256": "b00460642382ae45ef540aecb86fe40a3aafade1baa4eb663e4bd91baa401d7f"
   }
  ],
  "icon": "icon.png"
