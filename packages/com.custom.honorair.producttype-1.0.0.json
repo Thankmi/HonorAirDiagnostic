@@ -1,0 +1,11 @@
+{
+ "id": "com.custom.honorair.producttype",
+ "name": "Honor Air ProductType Experiment",
+ "version": "1.0.0",
+ "author": "Local experiment",
+ "description": "Experimental iPhone 17 Pro ProductType override through UIDevice private methods. Does not intercept uname or sysctl.",
+ "section": "Apps",
+ "app": "com.tencent.smoba",
+ "prefs": [],
+ "script": "// Experimental ProductType hook for jinsb. Only changes this app process.\nconst target = \"iPhone18,1\";\nlog(\"Honor Air ProductType experiment START; target\", target);\nlog(\"Original device.model (uname):\", device.model);\nfor (const selector of [\"deviceInfoForKey:\", \"_deviceInfoForKey:\"]) {\n  let hits = 0;\n  let observed = 0;\n  try {\n    const ok = hook(\"UIDevice\", selector, (self, orig, key) => {\n      const k = String(key);\n      if (k === \"ProductType\") {\n        hits++;\n        if (hits <= 5) log(selector, \"ProductType replaced with\", target, \"hit\", hits);\n        return target;\n      }\n      if ((k === \"HWModelStr\" || k === \"ProductName\") && observed < 5) {\n        observed++;\n        log(selector, \"observed key\", k, \"(unchanged)\");\n      }\n      return orig(key);\n    });\n    log(selector, ok ? \"hook installed\" : \"hook unavailable\");\n  } catch (e) {\n    log(selector, \"hook error\", String(e));\n  }\n}\nlog(\"Honor Air ProductType experiment READY\");\n"
+}
