@@ -9,9 +9,9 @@
    "author": "Local diagnostic",
    "description": "Read-only diagnostics: device identifier, iOS version, screen geometry and maximum refresh-rate capability. Does not alter game settings or device identity.",
    "section": "Diagnostics",
-   "app": "com.tencent.tmgp.sgame",
+   "app": "com.tencent.smoba",
    "file": "packages/com.custom.honorair.diagnostic-1.0.0.json",
-   "sha256": "8c7df73dcd500d3c61d82f8ab039a3b8413cf5d1d238cdd81600cc8c8e227bb3"
+   "sha256": "9a87a4f4e04388cbf2e5f42e73fe537a4b78cf5b8a295eb83881d229be188c15"
   },
   {
    "id": "com.custom.honorair.fpsunlock",
