@@ -27,13 +27,13 @@
   {
    "id": "com.custom.honorair.producttype",
    "name": "Honor Air ProductType Experiment",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "Local experiment",
-   "description": "Experimental iPhone 17 Pro ProductType override through UIDevice private methods. Does not intercept uname or sysctl.",
+   "description": "Experimental: replaces matching machine-identifier results from UIDevice _deviceInfoForKey:. Does not intercept uname or sysctl.",
    "section": "Apps",
    "app": "com.tencent.smoba",
-   "file": "packages/com.custom.honorair.producttype-1.0.0.json",
-   "sha256": "afd27b76d793f67bcfb363993cd24c81b73b49f232e2589631653910f4a9c006"
+   "file": "packages/com.custom.honorair.producttype-1.0.1.json",
+   "sha256": "584d2700efbdb31ba9601cb44d153737bc857dafe4d4d19fee1d173a37969a70"
   }
  ],
  "icon": "icon.png"
