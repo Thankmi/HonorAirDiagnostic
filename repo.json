@@ -23,6 +23,17 @@
    "app": "com.tencent.smoba",
    "file": "packages/com.custom.honorair.fpsunlock-1.0.2.json",
    "sha256": "c259778d551e9d79c429311eb22fec8e35c3a1c7dcfbf2280e970f5802d884e2"
+  },
+  {
+   "id": "com.custom.honorair.producttype",
+   "name": "Honor Air ProductType Experiment",
+   "version": "1.0.0",
+   "author": "Local experiment",
+   "description": "Experimental iPhone 17 Pro ProductType override through UIDevice private methods. Does not intercept uname or sysctl.",
+   "section": "Apps",
+   "app": "com.tencent.smoba",
+   "file": "packages/com.custom.honorair.producttype-1.0.0.json",
+   "sha256": "afd27b76d793f67bcfb363993cd24c81b73b49f232e2589631653910f4a9c006"
   }
  ],
  "icon": "icon.png"
