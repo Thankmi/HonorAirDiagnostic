@@ -1,0 +1,11 @@
+{
+ "id": "com.custom.honorair.producttype",
+ "name": "Honor Air ProductType Experiment",
+ "version": "1.0.1",
+ "author": "Local experiment",
+ "description": "Experimental: replaces matching machine-identifier results from UIDevice _deviceInfoForKey:. Does not intercept uname or sysctl.",
+ "section": "Apps",
+ "app": "com.tencent.smoba",
+ "prefs": [],
+ "script": "// Honor Air ProductType Experiment 1.0.1\n// Preserve the original argument registers. The selector takes a CFStringRef.\n// Only substitute an original NSString equal to this device's machine identifier.\n(() => {\n  const actual = device.model;\n  const target = \"iPhone18,1\";\n  let calls = 0;\n  let matches = 0;\n  log(\"ProductType 1.0.1 START\", \"actual\", actual, \"target\", target);\n  if (typeof actual !== \"string\" || !/^iPhone[0-9]+,[0-9]+$/.test(actual)) {\n    log(\"Unexpected device.model; hook skipped\");\n    return;\n  }\n  const ok = hook(\"UIDevice\", \"_deviceInfoForKey:\", (self, orig, key) => {\n    // Do not convert or pass key back through JS. orig() keeps original arguments.\n    const value = orig();\n    calls++;\n    if (calls === 1) log(\"Original method called; return type\", typeof value);\n    if (typeof value === \"string\" && value === actual) {\n      matches++;\n      if (matches <= 5) log(\"Machine identifier replaced\", actual, \"with\", target, \"hit\", matches);\n      return target;\n    }\n    // jinsb uses the result of the already-called original when the hook\n    // returns undefined. This preserves nonmatching return values.\n    return undefined;\n  });\n  log(ok ? \"ProductType 1.0.1 hook installed\" : \"ProductType 1.0.1 hook unavailable\");\n})();\n"
+}
