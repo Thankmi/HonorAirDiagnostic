@@ -1,0 +1,11 @@
+{
+ "id": "com.custom.honorair.producttype",
+ "name": "Honor Air ProductType Experiment",
+ "version": "1.0.2",
+ "author": "Local experiment",
+ "description": "Experimental: replaces matching machine-identifier results from UIDevice _deviceInfoForKey:. Does not intercept uname or sysctl.",
+ "section": "Apps",
+ "app": "com.tencent.smoba",
+ "prefs": [],
+ "script": "// Honor Air ProductType Experiment 1.0.2\n// Preserve the original argument registers. The selector takes a CFStringRef.\n// Only substitute an original NSString equal to this device's machine identifier.\n(() => {\n  const actual = device.model;\n  const target = \"iPhone18,1\";\n  let calls = 0;\n  let matches = 0;\n  const counts = { strings: 0, other: 0, generic: 0, identifiers: 0 };\n  log(\"ProductType 1.0.2 START\", \"actual\", actual, \"target\", target);\n  if (typeof actual !== \"string\" || !/^iPhone[0-9]+,[0-9]+$/.test(actual)) {\n    log(\"Unexpected device.model; hook skipped\");\n    return;\n  }\n  const ok = hook(\"UIDevice\", \"_deviceInfoForKey:\", (self, orig, key) => {\n    // Do not convert or pass key back through JS. orig() keeps original arguments.\n    const value = orig();\n    calls++;\n    if (typeof value === \"string\") {\n      counts.strings++;\n      if (value === \"iPhone\") counts.generic++;\n      if (/^iPhone[0-9]+,[0-9]+$/.test(value)) counts.identifiers++;\n    } else {\n      counts.other++;\n    }\n    if (typeof value === \"string\" && value === actual) {\n      matches++;\n      if (matches <= 5) log(\"Machine identifier replaced\", actual, \"with\", target, \"hit\", matches);\n      return target;\n    }\n    // jinsb uses the result of the already-called original when the hook\n    // returns undefined. This preserves nonmatching return values.\n    return undefined;\n  });\n  log(ok ? \"ProductType 1.0.2 hook installed\" : \"ProductType 1.0.2 hook unavailable\");\n  if (ok) {\n    for (const seconds of [5, 20, 60]) {\n      after(seconds, () => log(\"ProductType summary\", seconds, \"seconds\",\n        \"calls\", calls, \"matches\", matches, \"strings\", counts.strings,\n        \"generic\", counts.generic, \"identifiers\", counts.identifiers, \"other\", counts.other));\n    }\n  }\n})();\n"
+}
